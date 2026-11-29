@@ -16,6 +16,7 @@ import json
 
 # Create your views here.
 
+@login_required
 def validate_data(request):
     smt = SubjectCombination.objects.all()
     data = {}
@@ -32,6 +33,7 @@ def validate_data(request):
     data['result'] = 'you made a request with empty data'
     return HttpResponse(json.dumps(data), content_type="application/json")
 
+@login_required
 def declare_result_view(request):
     context = {}
     if request.method == "POST":
@@ -53,6 +55,7 @@ def declare_result_view(request):
         context['form'] = form
     return render(request, "results/declareresult_form.html", context)
 
+@login_required
 def setup_update_view(request):
     data = {}
     if request.method == "GET":
